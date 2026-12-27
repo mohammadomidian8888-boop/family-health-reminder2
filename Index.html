@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+#Calculation 
+html_content = '''<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#D98A3C">
+    <meta name="description" content="یادآور هوشمند دارو و ویتامین برای خانواده">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="یادآور سلامت خانواده">
+    <meta property="og:description" content="مدیریت دارو و ارسال پیام به اعضای خانواده">
+    <meta property="og:type" content="website">
+    
+    <title>یادآور سلامت خانواده</title>
+    
+    <!-- PWA Manifest (Inline) -->
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoi2KfYsdin2LPYqiDYp9mE2KzZiNipIiwic2hvcnRfbmFtZSI6Itin2YTYrNio2YciLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZhZjdmMiIsInRoZW1lX2NvbG9yIjoiI0Q5OEEzQyJ9">
+    
+    <style>
+        /* ============================================
+           TODO: تغییر رنگ‌ها در این بخش
+           ============================================ */
+        :root {
+            --primary: #D98A3C;
+            --secondary: #2f6f68;
+            --cream: #faf7f2;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin: 5px 0;
+            font-family: inherit;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: scale(1.02);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Medicine List */
+        .medicine-item {
+            background: var(--cream);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .medicine-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .medicine-info p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .medicine-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.2s ease;
+        }
+        
+        .icon-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Family Member Card */
+        .family-member {
+            background: linear-gradient(135deg, var(--cream), var(--white));
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-right: 4px solid var(--primary);
+        }
+        
+        .member-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .message-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .msg-btn {
+            background: var(--white);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .msg-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+        }
+        
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            font-size: 20px;
+            color: var(--secondary);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        /* Notification Permission Banner */
+        .notification-banner {
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .notification-banner.show {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .header, .btn, .icon-btn {
+                display: none;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>💊 یادآور سلامت خانواده</h1>
+        <p>مدیریت دارو و ارتباط با عزیزان</p>
+    </header>
+    
+    <div class="container">
+        <!-- Notification Permission Banner -->
+        <div id="notificationBanner" class="notification-banner">
+            <p>🔔 برای دریافت یادآوری، اجازه نوتیفیکیشن بدهید</p>
+            <button class="btn btn-small" onclick="requestNotificationPermission()" style="margin-top: 10px;">
+                فعال‌سازی نوتیفیکیشن
+            </button>
+        </div>
+        
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="totalMedicines">0</div>
+                <div class="stat-label">داروی فعال</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalFamily">0</div>
+                <div class="stat-label">عضو خانواده</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="todayTaken">0</div>
+                <div class="stat-label">مصرف امروز</div>
+            </div>
+        </div>
+        
+        <!-- Medicines Section -->
+        <div class="card">
+            <div class="card-title">
+                <span>💊</span>
+                <span>داروها و ویتامین‌ها</span>
+            </div>
+            <button class="btn" onclick="openModal('addMedicineModal')">
+                + افزودن داروی جدید
+            </button>
+            <div id="medicinesList" style="margin-top: 15px;">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                    </svg>
+                    <p>هنوز دارویی اضافه نشده است</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Family Members Section -->
+        <div class="card">
+            <div class="card-title">
+                <span>👨‍👩‍👧‍👦</span>
+                <span>اعضای خانواده</span>
+            </div>
+            <button class="btn" onclick="openModal('addFamilyModal')">
+                + افزودن عضو جدید
+            </button>
+            <div id="familyList" style="margin-top: 15px;">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <p>هنوز عضوی اضافه نشده است</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-title">
+                <span>⚡</span>
+                <span>اقدامات سریع</span>
+            </div>
+            <button class="btn btn-secondary" onclick="exportData()">
+                📥 خروجی گرفتن از داده‌ها
+            </button>
+            <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">
+                📤 وارد کردن داده‌ها
+            </button>
+            <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importData(event)">
+            <button class="btn" onclick="clearAllData()" style="background: #e74c3c; margin-top: 10px;">
+                🗑️ پاک کردن همه داده‌ها
+            </button>
+        </div>
+    </div>
+    
+    <!-- Add Medicine Modal -->
+    <div id="addMedicineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>افزودن داروی جدید</h2>
+                <button class="close-btn" onclick="closeModal('addMedicineModal')">&times;</button>
+            </div>
+            <form onsubmit="addMedicine(event)">
+                <div class="form-group">
+                    <label>نام دارو/ویتامین</label>
+                    <input type="text" id="medName" required placeholder="مثال: ویتامین D">
+                </div>
+                <div class="form-group">
+                    <label>تعداد دفعات تکرار</label>
+                    <select id="medFrequency" required>
+                        <option value="hourly">هر ساعت</option>
+                        <option value="daily" selected>روزانه</option>
+                        <option value="weekly">هفتگی</option>
+                        <option value="monthly">ماهانه</option>
+                        <option value="yearly">سالانه</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>زمان یادآوری</label>
+                    <input type="time" id="medTime" required>
+                </div>
+                <div class="form-group">
+                    <label>توضیحات (اختیاری)</label>
+                    <input type="text" id="medNotes" placeholder="مثال: بعد از غذا">
+                </div>
+                <button type="submit" class="btn">ذخیره دارو</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Add Family Member Modal -->
+    <div id="addFamilyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>افزودن عضو خانواده</h2>
+                <button class="close-btn" onclick="closeModal('addFamilyModal')">&times;</button>
+            </div>
+            <form onsubmit="addFamilyMember(event)">
+                <div class="form-group">
+                    <label>نام</label>
+                    <input type="text" id="memberName" required placeholder="مثال: مادر">
+                </div>
+                <div class="form-group">
+                    <label>شماره واتساپ (با کد کشور)</label>
+                    <input type="tel" id="memberWhatsapp" placeholder="مثال: 989123456789">
+                </div>
+                <div class="form-group">
+                    <label>نام کاربری تلگرام (اختیاری)</label>
+                    <input type="text" id="memberTelegram" placeholder="مثال: username">
+                </div>
+                <button type="submit" class="btn">ذخیره عضو</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================
+        // TODO: تنظیمات اولیه - می‌توانید مقادیر را تغییر دهید
+        // ============================================
+        
+        // داده‌ها در LocalStorage ذخیره می‌شوند
+        let medicines = JSON.parse(localStorage.getItem('medicines')) || [];
+        let familyMembers = JSON.parse(localStorage.getItem('familyMembers')) || [];
+        let takenToday = JSON.parse(localStorage.getItem('takenToday')) || {};
+        
+        // بررسی تاریخ برای ریست کردن آمار روزانه
+        const today = new Date().toDateString();
+        const lastDate = localStorage.getItem('lastDate');
+        if (lastDate !== today) {
+            takenToday = {};
+            localStorage.setItem('takenToday', JSON.stringify(takenToday));
+            localStorage.setItem('lastDate', today);
+        }
+        
+        // ============================================
+        // توابع مدیریت مودال
+        // ============================================
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // بستن مودال با کلیک خارج از آن
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+        
+        // ============================================
+        // توابع مدیریت داروها
+        // ============================================
+        
+        function addMedicine(event) {
+            event.preventDefault();
+            
+            const medicine = {
+                id: Date.now(),
+                name: document.getElementById('medName').value,
+                frequency: document.getElementById('medFrequency').value,
+                time: document.getElementById('medTime').value,
+                notes: document.getElementById('medNotes').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            medicines.push(medicine);
+            saveMedicines();
+            renderMedicines();
+            closeModal('addMedicineModal');
+            
+            // پاک کردن فرم
+            event.target.reset();
+            
+            // تنظیم نوتیفیکیشن
+            scheduleNotification(medicine);
+            
+            showNotification('دارو با موفقیت اضافه شد!', 'success');
+        }
+        
+        function deleteMedicine(id) {
+            if (confirm('آیا مطمئن هستید؟')) {
+                medicines = medicines.filter(m => m.id !== id);
+                saveMedicines();
+                renderMedicines();
+                showNotification('دارو حذف شد', 'info');
+            }
+        }
+        
+        function takeMedicine(id) {
+            takenToday[id] = true;
+            localStorage.setItem('takenToday', JSON.stringify(takenToday));
+            renderMedicines();
+            updateStats();
+            showNotification('عالی! دارو مصرف شد ✓', 'success');
+        }
+        
+        function saveMedicines() {
+            localStorage.setItem('medicines', JSON.stringify(medicines));
+        }
+        
+        function renderMedicines() {
+            const container = document.getElementById('medicinesList');
+            
+            if (medicines.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        </svg>
+                        <p>هنوز دارویی اضافه نشده است</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = medicines.map(med => `
+                <div class="medicine-item">
+                    <div class="medicine-info">
+                        <h3>${med.name}</h3>
+                        <p>${getFrequencyText(med.frequency)} - ساعت ${med.time}</p>
+                        ${med.notes ? `<p style="font-size: 12px; color: #999;">${med.notes}</p>` : ''}
+                    </div>
+                    <div class="medicine-actions">
+                        <button class="icon-btn" onclick="takeMedicine(${med.id})" 
+                                style="color: ${takenToday[med.id] ? '#27ae60' : '#999'};"
+                                title="${takenToday[med.id] ? 'مصرف شده' : 'ثبت مصرف'}">
+                            ✓
+                        </button>
+                        <button class="icon-btn" onclick="deleteMedicine(${med.id})" 
+                                style="color: #e74c3c;" title="حذف">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function getFrequencyText(freq) {
+            const frequencies = {
+                'hourly': 'هر ساعت',
+                'daily': 'روزانه',
+                'weekly': 'هفتگی',
+                'monthly': 'ماهانه',
+                'yearly': 'سالانه'
+            };
+            return frequencies[freq] || freq;
+        }
+        
+        // ============================================
+        // توابع مدیریت اعضای خانواده
+        // ============================================
+        
+        function addFamilyMember(event) {
+            event.preventDefault();
+            
+            const member = {
+                id: Date.now(),
+                name: document.getElementById('memberName').value,
+                whatsapp: document.getElementById('memberWhatsapp').value,
+                telegram: document.getElementById('memberTelegram').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            familyMembers.push(member);
+            saveFamilyMembers();
+            renderFamilyMembers();
+            closeModal('addFamilyModal');
+            
+            event.target.reset();
+            showNotification('عضو خانواده اضافه شد!', 'success');
+        }
+        
+        function deleteFamilyMember(id) {
+            if (confirm('آیا مطمئن هستید؟')) {
+                familyMembers = familyMembers.filter(m => m.id !== id);
+                saveFamilyMembers();
+                renderFamilyMembers();
+                showNotification('عضو حذف شد', 'info');
+            }
+        }
+        
+        function saveFamilyMembers() {
+            localStorage.setItem('familyMembers', JSON.stringify(familyMembers));
+        }
+        
+        function renderFamilyMembers() {
+            const container = document.getElementById('familyList');
+            
+            if (familyMembers.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <p>هنوز عضوی اضافه نشده است</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = familyMembers.map(member => `
+                <div class="family-member">
+                    <div class="member-name">${member.name}</div>
+                    <div class="message-buttons">
+                        ${member.whatsapp ? `
+                            <button class="msg-btn" onclick="sendWhatsApp('${member.whatsapp}')">
+                                💬 واتساپ
+                            </button>
+                        ` : ''}
+                        ${member.telegram ? `
+                            <button class="msg-btn" onclick="sendTelegram('${member.telegram}')">
+                                ✈️ تلگرام
+                            </button>
+                        ` : ''}
+                        <button class="msg-btn" onclick="deleteFamilyMember(${member.id})" 
+                                style="border-color: #e74c3c; color: #e74c3c;">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function sendWhatsApp(number) {
+            const message = encodeURIComponent('سلام! حالت چطوره؟ یادت نره داروهات رو بخوری! 💊');
+            window.open(`https://wa.me/${number}?text=${message}`, '_blank');
+        }
+        
+        function sendTelegram(username) {
+            window.open(`https://t.me/${username}`, '_blank');
+        }
+        
+        // ============================================
+        // توابع نوتیفیکیشن
+        // ============================================
+        
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        document.getElementById('notificationBanner').classList.remove('show');
+                        showNotification('نوتیفیکیشن فعال شد!', 'success');
+                        
+                        // تنظیم مجدد همه نوتیفیکیشن‌ها
+                        medicines.forEach(med => scheduleNotification(med));
+                    } else {
+                        showNotification('اجازه نوتیفیکیشن داده نشد', 'warning');
+                    }
+                });
+            }
+        }
+        
+        function checkNotificationPermission() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                document.getElementById('notificationBanner').classList.add('show');
+            }
+        }
+        
+        function scheduleNotification(medicine) {
+            if (!('Notification' in window) || Notification.permission !== 'granted') {
+                return;
+            }
+            
+            // محاسبه زمان بعدی بر اساس فرکانس
+            const now = new Date();
+            const [hours, minutes] = medicine.time.split(':');
+            let nextTime = new Date();
+            nextTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+            
+            // اگر زمان گذشته، برای فردا تنظیم کن
+            if (nextTime <= now) {
+                nextTime.setDate(nextTime.getDate() + 1);
+            }
+            
+            const delay = nextTime.getTime() - now.getTime();
+            
+            setTimeout(() => {
+                showBrowserNotification(medicine.name, `وقت مصرف ${medicine.name} رسیده!`);
+                
+                // تنظیم نوتیفیکیشن بعدی بر اساس فرکانس
+                scheduleNextNotification(medicine);
+            }, delay);
+        }
+        
+        function scheduleNextNotification(medicine) {
+            let nextDelay;
+            
+            switch(medicine.frequency) {
+                case 'hourly':
+                    nextDelay = 60 * 60 * 1000; // 1 ساعت
+                    break;
+                case 'daily':
+                    nextDelay = 24 * 60 * 60 * 1000; // 1 روز
+                    break;
+                case 'weekly':
+                    nextDelay = 7 * 24 * 60 * 60 * 1000; // 1 هفته
+                    break;
+                case 'monthly':
+                    nextDelay = 30 * 24 * 60 * 60 * 1000; // 1 ماه (تقریبی)
+                    break;
+                case 'yearly':
+                    nextDelay = 365 * 24 * 60 * 60 * 1000; // 1 سال
+                    break;
+                default:
+                    nextDelay = 24 * 60 * 60 * 1000;
+            }
+            
+            setTimeout(() => {
+                showBrowserNotification(medicine.name, `وقت مصرف ${medicine.name} رسیده!`);
+                scheduleNextNotification(medicine);
+            }, nextDelay);
+        }
+        
+        function showBrowserNotification(title, body) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(title, {
+                    body: body,
+                    icon: '💊',
+                    badge: '💊',
+                    tag: 'medicine-reminder'
+                });
+            }
+        }
+        
+        // ============================================
+        // توابع کمکی
+        // ============================================
+        
+        function updateStats() {
+            document.getElementById('totalMedicines').textContent = medicines.length;
+            document.getElementById('totalFamily').textContent = familyMembers.length;
+            
+            const takenCount = Object.keys(takenToday).filter(key => takenToday[key]).length;
+            document.getElementById('todayTaken').textContent = takenCount;
+        }
+        
+        function showNotification(message, type = 'info') {
+            // ایجاد نوتیفیکیشن موقت
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: ${type === 'success' ? '#27ae60' : type === 'warning' ? '#f39c12' : '#3498db'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                z-index: 10000;
+                animation: slideDown 0.3s ease;
+                font-family: inherit;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // اضافه کردن انیمیشن‌ها
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from { transform: translate(-50%, -100%); opacity: 0; }
+                to { transform: translate(-50%, 0); opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { transform: translate(-50%, 0); opacity: 1; }
+                to { transform: translate(-50%, -100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        function exportData() {
+            const data = {
+                medicines: medicines,
+                familyMembers: familyMembers,
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `health-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showNotification('فایل پشتیبان دانلود شد!', 'success');
+        }
+        
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (data.medicines) {
+                        medicines = data.medicines;
+                        saveMedicines();
+                    }
+                    
+                    if (data.familyMembers) {
+                        familyMembers = data.familyMembers;
+                        saveFamilyMembers();
+                    }
+                    
+                    renderMedicines();
+                    renderFamilyMembers();
+                    updateStats();
+                    
+                    showNotification('داده‌ها با موفقیت وارد شدند!', 'success');
+                } catch (error) {
+                    showNotification('خطا در خواندن فایل!', 'warning');
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        function clearAllData() {
+            if (confirm('آیا مطمئن هستید؟ همه داده‌ها پاک خواهند شد!')) {
+                localStorage.removeItem('medicines');
+                localStorage.removeItem('familyMembers');
+                localStorage.removeItem('takenToday');
+                localStorage.removeItem('lastDate');
+                
+                medicines = [];
+                familyMembers = [];
+                takenToday = {};
+                
+                renderMedicines();
+                renderFamilyMembers();
+                updateStats();
+                
+                showNotification('همه داده‌ها پاک شدند', 'info');
+            }
+        }
+        
+        // ============================================
+        // Service Worker Registration (برای PWA)
+        // ============================================
+        
+        if ('serviceWorker' in navigator) {
+            // TODO: برای فعال‌سازی کامل PWA، فایل service-worker.js جداگانه نیاز است
+            // این نسخه ساده فقط برای نمایش است
+            console.log('Service Worker supported');
+        }
+        
+        // ============================================
+        // مقداردهی اولیه
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMedicines();
+            renderFamilyMembers();
+            updateStats();
+            checkNotificationPermission();
+            
+            // ثبت اولین بارگذاری
+            if (!localStorage.getItem('firstVisit')) {
+                localStorage.setItem('firstVisit', new Date().toISOString());
+                showNotification('به یادآور سلامت خانواده خوش آمدید! 🎉', 'success');
+            }
+        });
+        
+        // جلوگیری از زوم در iOS
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>'''
+
+# Save the file
+with open('/mnt/data/family-health-reminder.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("✅ فایل HTML با موفقیت ساخته شد!")
+print(f"📁 محل ذخیره: /mnt/data/family-health-reminder.html")
+print(f"📏 حجم فایل: {len(html_content)} کاراکتر")
+print(f"📝 تعداد خطوط: {html_content.count(chr(10))}")
+
+result = 
+html_content = '''<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#D98A3C">
+    <meta name="description" content="یادآور هوشمند دارو و ویتامین برای خانواده">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="یادآور سلامت خانواده">
+    <meta property="og:description" content="مدیریت دارو و ارسال پیام به اعضای خانواده">
+    <meta property="og:type" content="website">
+    
+    <title>یادآور سلامت خانواده</title>
+    
+    <!-- PWA Manifest (Inline) -->
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoi2KfYsdin2LPYqiDYp9mE2KzZiNipIiwic2hvcnRfbmFtZSI6Itin2YTYrNio2YciLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZhZjdmMiIsInRoZW1lX2NvbG9yIjoiI0Q5OEEzQyJ9">
+    
+    <style>
+        /* ============================================
+           TODO: تغییر رنگ‌ها در این بخش
+           ============================================ */
+        :root {
+            --primary: #D98A3C;
+            --secondary: #2f6f68;
+            --cream: #faf7f2;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin: 5px 0;
+            font-family: inherit;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: scale(1.02);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Medicine List */
+        .medicine-item {
+            background: var(--cream);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .medicine-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .medicine-info p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .medicine-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.2s ease;
+        }
+        
+        .icon-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Family Member Card */
+        .family-member {
+            background: linear-gradient(135deg, var(--cream), var(--white));
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-right: 4px solid var(--primary);
+        }
+        
+        .member-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .message-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .msg-btn {
+            background: var(--white);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .msg-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+        }
+        
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            font-size: 20px;
+            color: var(--secondary);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        /* Notification Permission Banner */
+        .notification-banner {
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .notification-banner.show {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .header, .btn, .icon-btn {
+                display: none;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>💊 یادآور سلامت خانواده</h1>
+        <p>مدیریت دارو و ارتباط با عزیزان</p>
+    </header>
+    
+    <div class="container">
+        <!-- Notification Permission Banner -->
+        <div id="notificationBanner" class="notification-banner">
+            <p>🔔 برای دریافت یادآوری، اجازه نوتیفیکیشن بدهید</p>
+            <button class="btn btn-small" onclick="requestNotificationPermission()" style="margin-top: 10px;">
+                فعال‌سازی نوتیفیکیشن
+            </button>
+        </div>
+        
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="totalMedicines">0</div>
+                <div class="stat-label">داروی فعال</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalFamily">0</div>
+                <div class="stat-label">عضو خانواده</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="todayTaken">0</div>
+                <div class="stat-label">مصرف امروز</div>
+            </div>
+        </div>
+        
+        <!-- Medicines Section -->
+        <div class="card">
+            <div class="card-title">
+                <span>💊</span>
+                <span>داروها و ویتامین‌ها</span>
+            </div>
+            <button class="btn" onclick="openModal('addMedicineModal')">
+                + افزودن داروی جدید
+            </button>
+            <div id="medicinesList" style="margin-top: 15px;">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                    </svg>
+                    <p>هنوز دارویی اضافه نشده است</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Family Members Section -->
+        <div class="card">
+            <div class="card-title">
+                <span>👨‍👩‍👧‍👦</span>
+                <span>اعضای خانواده</span>
+            </div>
+            <button class="btn" onclick="openModal('addFamilyModal')">
+                + افزودن عضو جدید
+            </button>
+            <div id="familyList" style="margin-top: 15px;">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <p>هنوز عضوی اضافه نشده است</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-title">
+                <span>⚡</span>
+                <span>اقدامات سریع</span>
+            </div>
+            <button class="btn btn-secondary" onclick="exportData()">
+                📥 خروجی گرفتن از داده‌ها
+            </button>
+            <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">
+                📤 وارد کردن داده‌ها
+            </button>
+            <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importData(event)">
+            <button class="btn" onclick="clearAllData()" style="background: #e74c3c; margin-top: 10px;">
+                🗑️ پاک کردن همه داده‌ها
+            </button>
+        </div>
+    </div>
+    
+    <!-- Add Medicine Modal -->
+    <div id="addMedicineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>افزودن داروی جدید</h2>
+                <button class="close-btn" onclick="closeModal('addMedicineModal')">&times;</button>
+            </div>
+            <form onsubmit="addMedicine(event)">
+                <div class="form-group">
+                    <label>نام دارو/ویتامین</label>
+                    <input type="text" id="medName" required placeholder="مثال: ویتامین D">
+                </div>
+                <div class="form-group">
+                    <label>تعداد دفعات تکرار</label>
+                    <select id="medFrequency" required>
+                        <option value="hourly">هر ساعت</option>
+                        <option value="daily" selected>روزانه</option>
+                        <option value="weekly">هفتگی</option>
+                        <option value="monthly">ماهانه</option>
+                        <option value="yearly">سالانه</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>زمان یادآوری</label>
+                    <input type="time" id="medTime" required>
+                </div>
+                <div class="form-group">
+                    <label>توضیحات (اختیاری)</label>
+                    <input type="text" id="medNotes" placeholder="مثال: بعد از غذا">
+                </div>
+                <button type="submit" class="btn">ذخیره دارو</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Add Family Member Modal -->
+    <div id="addFamilyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>افزودن عضو خانواده</h2>
+                <button class="close-btn" onclick="closeModal('addFamilyModal')">&times;</button>
+            </div>
+            <form onsubmit="addFamilyMember(event)">
+                <div class="form-group">
+                    <label>نام</label>
+                    <input type="text" id="memberName" required placeholder="مثال: مادر">
+                </div>
+                <div class="form-group">
+                    <label>شماره واتساپ (با کد کشور)</label>
+                    <input type="tel" id="memberWhatsapp" placeholder="مثال: 989123456789">
+                </div>
+                <div class="form-group">
+                    <label>نام کاربری تلگرام (اختیاری)</label>
+                    <input type="text" id="memberTelegram" placeholder="مثال: username">
+                </div>
+                <button type="submit" class="btn">ذخیره عضو</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================
+        // TODO: تنظیمات اولیه - می‌توانید مقادیر را تغییر دهید
+        // ============================================
+        
+        // داده‌ها در LocalStorage ذخیره می‌شوند
+        let medicines = JSON.parse(localStorage.getItem('medicines')) || [];
+        let familyMembers = JSON.parse(localStorage.getItem('familyMembers')) || [];
+        let takenToday = JSON.parse(localStorage.getItem('takenToday')) || {};
+        
+        // بررسی تاریخ برای ریست کردن آمار روزانه
+        const today = new Date().toDateString();
+        const lastDate = localStorage.getItem('lastDate');
+        if (lastDate !== today) {
+            takenToday = {};
+            localStorage.setItem('takenToday', JSON.stringify(takenToday));
+            localStorage.setItem('lastDate', today);
+        }
+        
+        // ============================================
+        // توابع مدیریت مودال
+        // ============================================
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // بستن مودال با کلیک خارج از آن
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+        
+        // ============================================
+        // توابع مدیریت داروها
+        // ============================================
+        
+        function addMedicine(event) {
+            event.preventDefault();
+            
+            const medicine = {
+                id: Date.now(),
+                name: document.getElementById('medName').value,
+                frequency: document.getElementById('medFrequency').value,
+                time: document.getElementById('medTime').value,
+                notes: document.getElementById('medNotes').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            medicines.push(medicine);
+            saveMedicines();
+            renderMedicines();
+            closeModal('addMedicineModal');
+            
+            // پاک کردن فرم
+            event.target.reset();
+            
+            // تنظیم نوتیفیکیشن
+            scheduleNotification(medicine);
+            
+            showNotification('دارو با موفقیت اضافه شد!', 'success');
+        }
+        
+        function deleteMedicine(id) {
+            if (confirm('آیا مطمئن هستید؟')) {
+                medicines = medicines.filter(m => m.id !== id);
+                saveMedicines();
+                renderMedicines();
+                showNotification('دارو حذف شد', 'info');
+            }
+        }
+        
+        function takeMedicine(id) {
+            takenToday[id] = true;
+            localStorage.setItem('takenToday', JSON.stringify(takenToday));
+            renderMedicines();
+            updateStats();
+            showNotification('عالی! دارو مصرف شد ✓', 'success');
+        }
+        
+        function saveMedicines() {
+            localStorage.setItem('medicines', JSON.stringify(medicines));
+        }
+        
+        function renderMedicines() {
+            const container = document.getElementById('medicinesList');
+            
+            if (medicines.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        </svg>
+                        <p>هنوز دارویی اضافه نشده است</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = medicines.map(med => `
+                <div class="medicine-item">
+                    <div class="medicine-info">
+                        <h3>${med.name}</h3>
+                        <p>${getFrequencyText(med.frequency)} - ساعت ${med.time}</p>
+                        ${med.notes ? `<p style="font-size: 12px; color: #999;">${med.notes}</p>` : ''}
+                    </div>
+                    <div class="medicine-actions">
+                        <button class="icon-btn" onclick="takeMedicine(${med.id})" 
+                                style="color: ${takenToday[med.id] ? '#27ae60' : '#999'};"
+                                title="${takenToday[med.id] ? 'مصرف شده' : 'ثبت مصرف'}">
+                            ✓
+                        </button>
+                        <button class="icon-btn" onclick="deleteMedicine(${med.id})" 
+                                style="color: #e74c3c;" title="حذف">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function getFrequencyText(freq) {
+            const frequencies = {
+                'hourly': 'هر ساعت',
+                'daily': 'روزانه',
+                'weekly': 'هفتگی',
+                'monthly': 'ماهانه',
+                'yearly': 'سالانه'
+            };
+            return frequencies[freq] || freq;
+        }
+        
+        // ============================================
+        // توابع مدیریت اعضای خانواده
+        // ============================================
+        
+        function addFamilyMember(event) {
+            event.preventDefault();
+            
+            const member = {
+                id: Date.now(),
+                name: document.getElementById('memberName').value,
+                whatsapp: document.getElementById('memberWhatsapp').value,
+                telegram: document.getElementById('memberTelegram').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            familyMembers.push(member);
+            saveFamilyMembers();
+            renderFamilyMembers();
+            closeModal('addFamilyModal');
+            
+            event.target.reset();
+            showNotification('عضو خانواده اضافه شد!', 'success');
+        }
+        
+        function deleteFamilyMember(id) {
+            if (confirm('آیا مطمئن هستید؟')) {
+                familyMembers = familyMembers.filter(m => m.id !== id);
+                saveFamilyMembers();
+                renderFamilyMembers();
+                showNotification('عضو حذف شد', 'info');
+            }
+        }
+        
+        function saveFamilyMembers() {
+            localStorage.setItem('familyMembers', JSON.stringify(familyMembers));
+        }
+        
+        function renderFamilyMembers() {
+            const container = document.getElementById('familyList');
+            
+            if (familyMembers.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <p>هنوز عضوی اضافه نشده است</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = familyMembers.map(member => `
+                <div class="family-member">
+                    <div class="member-name">${member.name}</div>
+                    <div class="message-buttons">
+                        ${member.whatsapp ? `
+                            <button class="msg-btn" onclick="sendWhatsApp('${member.whatsapp}')">
+                                💬 واتساپ
+                            </button>
+                        ` : ''}
+                        ${member.telegram ? `
+                            <button class="msg-btn" onclick="sendTelegram('${member.telegram}')">
+                                ✈️ تلگرام
+                            </button>
+                        ` : ''}
+                        <button class="msg-btn" onclick="deleteFamilyMember(${member.id})" 
+                                style="border-color: #e74c3c; color: #e74c3c;">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function sendWhatsApp(number) {
+            const message = encodeURIComponent('سلام! حالت چطوره؟ یادت نره داروهات رو بخوری! 💊');
+            window.open(`https://wa.me/${number}?text=${message}`, '_blank');
+        }
+        
+        function sendTelegram(username) {
+            window.open(`https://t.me/${username}`, '_blank');
+        }
+        
+        // ============================================
+        // توابع نوتیفیکیشن
+        // ============================================
+        
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        document.getElementById('notificationBanner').classList.remove('show');
+                        showNotification('نوتیفیکیشن فعال شد!', 'success');
+                        
+                        // تنظیم مجدد همه نوتیفیکیشن‌ها
+                        medicines.forEach(med => scheduleNotification(med));
+                    } else {
+                        showNotification('اجازه نوتیفیکیشن داده نشد', 'warning');
+                    }
+                });
+            }
+        }
+        
+        function checkNotificationPermission() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                document.getElementById('notificationBanner').classList.add('show');
+            }
+        }
+        
+        function scheduleNotification(medicine) {
+            if (!('Notification' in window) || Notification.permission !== 'granted') {
+                return;
+            }
+            
+            // محاسبه زمان بعدی بر اساس فرکانس
+            const now = new Date();
+            const [hours, minutes] = medicine.time.split(':');
+            let nextTime = new Date();
+            nextTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+            
+            // اگر زمان گذشته، برای فردا تنظیم کن
+            if (nextTime <= now) {
+                nextTime.setDate(nextTime.getDate() + 1);
+            }
+            
+            const delay = nextTime.getTime() - now.getTime();
+            
+            setTimeout(() => {
+                showBrowserNotification(medicine.name, `وقت مصرف ${medicine.name} رسیده!`);
+                
+                // تنظیم نوتیفیکیشن بعدی بر اساس فرکانس
+                scheduleNextNotification(medicine);
+            }, delay);
+        }
+        
+        function scheduleNextNotification(medicine) {
+            let nextDelay;
+            
+            switch(medicine.frequency) {
+                case 'hourly':
+                    nextDelay = 60 * 60 * 1000; // 1 ساعت
+                    break;
+                case 'daily':
+                    nextDelay = 24 * 60 * 60 * 1000; // 1 روز
+                    break;
+                case 'weekly':
+                    nextDelay = 7 * 24 * 60 * 60 * 1000; // 1 هفته
+                    break;
+                case 'monthly':
+                    nextDelay = 30 * 24 * 60 * 60 * 1000; // 1 ماه (تقریبی)
+                    break;
+                case 'yearly':
+                    nextDelay = 365 * 24 * 60 * 60 * 1000; // 1 سال
+                    break;
+                default:
+                    nextDelay = 24 * 60 * 60 * 1000;
+            }
+            
+            setTimeout(() => {
+                showBrowserNotification(medicine.name, `وقت مصرف ${medicine.name} رسیده!`);
+                scheduleNextNotification(medicine);
+            }, nextDelay);
+        }
+        
+        function showBrowserNotification(title, body) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(title, {
+                    body: body,
+                    icon: '💊',
+                    badge: '💊',
+                    tag: 'medicine-reminder'
+                });
+            }
+        }
+        
+        // ============================================
+        // توابع کمکی
+        // ============================================
+        
+        function updateStats() {
+            document.getElementById('totalMedicines').textContent = medicines.length;
+            document.getElementById('totalFamily').textContent = familyMembers.length;
+            
+            const takenCount = Object.keys(takenToday).filter(key => takenToday[key]).length;
+            document.getElementById('todayTaken').textContent = takenCount;
+        }
+        
+        function showNotification(message, type = 'info') {
+            // ایجاد نوتیفیکیشن موقت
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: ${type === 'success' ? '#27ae60' : type === 'warning' ? '#f39c12' : '#3498db'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                z-index: 10000;
+                animation: slideDown 0.3s ease;
+                font-family: inherit;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // اضافه کردن انیمیشن‌ها
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from { transform: translate(-50%, -100%); opacity: 0; }
+                to { transform: translate(-50%, 0); opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { transform: translate(-50%, 0); opacity: 1; }
+                to { transform: translate(-50%, -100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        function exportData() {
+            const data = {
+                medicines: medicines,
+                familyMembers: familyMembers,
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `health-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showNotification('فایل پشتیبان دانلود شد!', 'success');
+        }
+        
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (data.medicines) {
+                        medicines = data.medicines;
+                        saveMedicines();
+                    }
+                    
+                    if (data.familyMembers) {
+                        familyMembers = data.familyMembers;
+                        saveFamilyMembers();
+                    }
+                    
+                    renderMedicines();
+                    renderFamilyMembers();
+                    updateStats();
+                    
+                    showNotification('داده‌ها با موفقیت وارد شدند!', 'success');
+                } catch (error) {
+                    showNotification('خطا در خواندن فایل!', 'warning');
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        function clearAllData() {
+            if (confirm('آیا مطمئن هستید؟ همه داده‌ها پاک خواهند شد!')) {
+                localStorage.removeItem('medicines');
+                localStorage.removeItem('familyMembers');
+                localStorage.removeItem('takenToday');
+                localStorage.removeItem('lastDate');
+                
+                medicines = [];
+                familyMembers = [];
+                takenToday = {};
+                
+                renderMedicines();
+                renderFamilyMembers();
+                updateStats();
+                
+                showNotification('همه داده‌ها پاک شدند', 'info');
+            }
+        }
+        
+        // ============================================
+        // Service Worker Registration (برای PWA)
+        // ============================================
+        
+        if ('serviceWorker' in navigator) {
+            // TODO: برای فعال‌سازی کامل PWA، فایل service-worker.js جداگانه نیاز است
+            // این نسخه ساده فقط برای نمایش است
+            console.log('Service Worker supported');
+        }
+        
+        // ============================================
+        // مقداردهی اولیه
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMedicines();
+            renderFamilyMembers();
+            updateStats();
+            checkNotificationPermission();
+            
+            // ثبت اولین بارگذاری
+            if (!localStorage.getItem('firstVisit')) {
+                localStorage.setItem('firstVisit', new Date().toISOString());
+                showNotification('به یادآور سلامت خانواده خوش آمدید! 🎉', 'success');
+            }
+        });
+        
+        // جلوگیری از زوم در iOS
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>'''
+
+# Save the file
+with open('/mnt/data/family-health-reminder.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("✅ فایل HTML با موفقیت ساخته شد!")
+print(f"📁 محل ذخیره: /mnt/data/family-health-reminder.html")
+print(f"📏 حجم فایل: {len(html_content)} کاراکتر")
+print(f"📝 تعداد خطوط: {html_content.count(chr(10))}")
+
+
+#Return
+execute error
